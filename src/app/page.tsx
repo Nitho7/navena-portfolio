@@ -1,103 +1,57 @@
+import Education from "@/components/Education";
+import Projects from "@/components/Projects";
+import Skills from "@/components/Skills";
+import Certifications from "@/components/Certifications";
+import Contact from "@/components/Contact";
 import Image from "next/image";
+import Reveal from "@/components/Reveal";
 
 export default function Home() {
   return (
-    <div className="font-sans grid grid-rows-[20px_1fr_20px] items-center justify-items-center min-h-screen p-8 pb-20 gap-16 sm:p-20">
-      <main className="flex flex-col gap-[32px] row-start-2 items-center sm:items-start">
-        <Image
-          className="dark:invert"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={180}
-          height={38}
-          priority
-        />
-        <ol className="font-mono list-inside list-decimal text-sm/6 text-center sm:text-left">
-          <li className="mb-2 tracking-[-.01em]">
-            Get started by editing{" "}
-            <code className="bg-black/[.05] dark:bg-white/[.06] font-mono font-semibold px-1 py-0.5 rounded">
-              src/app/page.tsx
-            </code>
-            .
-          </li>
-          <li className="tracking-[-.01em]">
-            Save and see your changes instantly.
-          </li>
-        </ol>
-
-        <div className="flex gap-4 items-center flex-col sm:flex-row">
-          <a
-            className="rounded-full border border-solid border-transparent transition-colors flex items-center justify-center bg-foreground text-background gap-2 hover:bg-[#383838] dark:hover:bg-[#ccc] font-medium text-sm sm:text-base h-10 sm:h-12 px-4 sm:px-5 sm:w-auto"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className="dark:invert"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={20}
-              height={20}
-            />
-            Deploy now
-          </a>
-          <a
-            className="rounded-full border border-solid border-black/[.08] dark:border-white/[.145] transition-colors flex items-center justify-center hover:bg-[#f2f2f2] dark:hover:bg-[#1a1a1a] hover:border-transparent font-medium text-sm sm:text-base h-10 sm:h-12 px-4 sm:px-5 w-full sm:w-auto md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Read our docs
-          </a>
-        </div>
-      </main>
-      <footer className="row-start-3 flex gap-[24px] flex-wrap items-center justify-center">
-        <a
-          className="flex items-center gap-2 hover:underline hover:underline-offset-4"
-          href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <Image
-            aria-hidden
-            src="/file.svg"
-            alt="File icon"
-            width={16}
-            height={16}
-          />
-          Learn
-        </a>
-        <a
-          className="flex items-center gap-2 hover:underline hover:underline-offset-4"
-          href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <Image
-            aria-hidden
-            src="/window.svg"
-            alt="Window icon"
-            width={16}
-            height={16}
-          />
-          Examples
-        </a>
-        <a
-          className="flex items-center gap-2 hover:underline hover:underline-offset-4"
-          href="https://nextjs.org?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <Image
-            aria-hidden
-            src="/globe.svg"
-            alt="Globe icon"
-            width={16}
-            height={16}
-          />
-          Go to nextjs.org →
-        </a>
-      </footer>
+    <div className="min-h-screen">
+      <Reveal><Hero /></Reveal>
+      <Reveal><Education /></Reveal>
+      <Reveal><Projects /></Reveal>
+      <Reveal><Skills /></Reveal>
+      <Reveal><Certifications /></Reveal>
+      <Reveal><Contact /></Reveal>
     </div>
+  );
+}
+
+function Hero() {
+  return (
+    <section className="relative overflow-hidden">
+      <div className="pointer-events-none absolute inset-0 opacity-30 [background:radial-gradient(700px_500px_at_20%_10%,rgba(120,119,198,0.25),transparent_60%),radial-gradient(500px_400px_at_80%_20%,rgba(16,185,129,0.20),transparent_60%)]" />
+      <div className="mx-auto max-w-6xl px-4 sm:px-6 py-16 sm:py-24">
+        <div className="grid items-center gap-8 md:grid-cols-2">
+          <div className="relative z-10">
+            <p className="text-xs uppercase tracking-wider text-foreground/60">Hello, I’m</p>
+            <h1 className="mt-2 text-4xl sm:text-5xl font-semibold tracking-tight">Navena RK</h1>
+            <p className="mt-4 text-foreground/80">
+              MCA student passionate about clean, user-centric solutions and data-driven web experiences.
+            </p>
+            <div className="mt-6 flex flex-wrap gap-3">
+              <a href="#projects" className="inline-flex items-center rounded-xl bg-foreground text-background px-5 py-2.5 text-sm font-medium shadow-lg shadow-black/20 hover:opacity-90 transition">
+                View Projects
+              </a>
+              <a href="#contact" className="inline-flex items-center rounded-xl border border-white/15 px-5 py-2.5 text-sm backdrop-blur bg-white/5 hover:bg-white/10 transition">
+                Contact
+              </a>
+              <a href="/Navena.pdf" download className="inline-flex items-center rounded-xl border border-white/15 px-5 py-2.5 text-sm backdrop-blur bg-white/5 hover:bg-white/10 transition">
+                Download Resume
+              </a>
+            </div>
+          </div>
+          <div className="relative flex justify-center md:justify-end">
+            <div className="relative h-48 w-48 sm:h-56 sm:w-56 md:h-64 md:w-64 rounded-full p-[2px] bg-gradient-to-b from-white/40 to-white/10 shadow-[0_8px_30px_rgba(0,0,0,0.12)]">
+              <div className="h-full w-full rounded-full backdrop-blur bg-white/5 flex items-center justify-center overflow-hidden">
+                <Image src="/Navena.jpeg" alt="Navena RK" width={320} height={320} className="h-full w-full object-cover" />
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
   );
 }
